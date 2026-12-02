@@ -1,0 +1,3 @@
+# cached raw CSV exports from statecancerprofiles.cancer.gov (re-created by ingest.py)
+raw/
+__pycache__/

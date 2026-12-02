@@ -1,0 +1,900 @@
+{
+  "rate": {
+    "id": "rate",
+    "short_name": "Age-adjusted cancer incidence rate",
+    "long_name": "Age-adjusted cancer incidence rate per 100,000",
+    "category": "chronic",
+    "short_description": "Age-adjusted cancer incidence rate",
+    "long_description": "Incidence rates (cases per 100,000 population per year) are age-adjusted to the 2000 US standard population [ http://www.seer.cancer.gov/stdpopulations/ ] (SEER areas use 20 age groups and NPCR areas use 19 age groups). Rates are for invasive cancer only (except for bladder cancer which is invasive and in situ) or unless otherwise specified. Rates calculated using SEER*Stat [ https://seer.cancer.gov/seerstat/ ]. Population counts for denominators are based on Census populations as modified [https://seer.cancer.gov/popdata/] by NCI. The US Population Data File [https://seer.cancer.gov/popdata/] is used for SEER and NPCR incidence rates. Values are a rolling 5-year average for 2019-2023. `time` is the last year of the period (2023-12-31). Rows are cancer site x sex, with race/ethnicity, age and late stage each varied separately (see `breakdown`). Age groups overlap (<50 and 50+; <65 and 65+) and must not be summed.",
+    "measure_type": "Rate",
+    "unit": "Cases per 100,000",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "rate_lci": {
+    "id": "rate_lci",
+    "short_name": "Rate, lower 95% confidence limit",
+    "long_name": "Lower 95% confidence interval of the age-adjusted incidence rate",
+    "category": "chronic",
+    "short_description": "Rate, lower 95% confidence limit",
+    "long_description": "Values are a rolling 5-year average for 2019-2023. `time` is the last year of the period (2023-12-31).",
+    "measure_type": "Rate",
+    "unit": "Cases per 100,000",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "rate_uci": {
+    "id": "rate_uci",
+    "short_name": "Rate, upper 95% confidence limit",
+    "long_name": "Upper 95% confidence interval of the age-adjusted incidence rate",
+    "category": "chronic",
+    "short_description": "Rate, upper 95% confidence limit",
+    "long_description": "Values are a rolling 5-year average for 2019-2023. `time` is the last year of the period (2023-12-31).",
+    "measure_type": "Rate",
+    "unit": "Cases per 100,000",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "avg_annual_count": {
+    "id": "avg_annual_count",
+    "short_name": "Average annual count",
+    "long_name": "Average annual number of new cancer cases",
+    "category": "chronic",
+    "short_description": "Average annual count",
+    "long_description": "Average Annual Count as published by the site. Values are a rolling 5-year average for 2019-2023. `time` is the last year of the period (2023-12-31). For rows with geography_crosswalked == 1 the count is allocated from legacy counties by the crosswalk shares, so it can be fractional.",
+    "measure_type": "Count",
+    "unit": "Count",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "recent_trend": {
+    "id": "recent_trend",
+    "short_name": "Recent trend",
+    "long_name": "Recent trend in incidence rates",
+    "category": "chronic",
+    "short_description": "Recent trend",
+    "long_description": "Rising when 95% confidence interval of average annual percent change is above 0. Stable when 95% confidence interval of average annual percent change includes 0. Falling when 95% confidence interval of average annual percent change is below 0.",
+    "measure_type": "Category",
+    "unit": "rising | stable | falling",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "trend_aapc": {
+    "id": "trend_aapc",
+    "short_name": "Recent 5-year trend (AAPC)",
+    "long_name": "Recent 5-year trend in incidence rates, average annual percent change",
+    "category": "chronic",
+    "short_description": "Recent 5-year trend (AAPC)",
+    "long_description": "Incidence data come from different sources. The Average Annual Percent Change (AAPC) is based on the APCs calculated by Joinpoint [ https://surveillance.cancer.gov/joinpoint/ ]. Due to data availability issues, the time period used in the calculation of the joinpoint regression model may differ [ https://statecancerprofiles.cancer.gov/historicaltrend/differences.html ] for selected counties.",
+    "measure_type": "Percent",
+    "unit": "Percent change per year",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "trend_aapc_lci": {
+    "id": "trend_aapc_lci",
+    "short_name": "Recent trend (AAPC), lower 95% confidence limit",
+    "long_name": "Lower 95% Confidence Interval of the Recent 5-Year Trend in Incidence Rates",
+    "category": "chronic",
+    "short_description": "Recent trend (AAPC), lower 95% confidence limit",
+    "long_description": "Rising when 95% confidence interval of average annual percent change is above 0. Stable when 95% confidence interval of average annual percent change includes 0. Falling when 95% confidence interval of average annual percent change is below 0.",
+    "measure_type": "Percent",
+    "unit": "Percent change per year",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "trend_aapc_uci": {
+    "id": "trend_aapc_uci",
+    "short_name": "Recent trend (AAPC), upper 95% confidence limit",
+    "long_name": "Upper 95% Confidence Interval of the Recent 5-Year Trend in Incidence Rates",
+    "category": "chronic",
+    "short_description": "Recent trend (AAPC), upper 95% confidence limit",
+    "long_description": "Rising when 95% confidence interval of average annual percent change is above 0. Stable when 95% confidence interval of average annual percent change includes 0. Falling when 95% confidence interval of average annual percent change is below 0.",
+    "measure_type": "Percent",
+    "unit": "Percent change per year",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "pct_late_stage": {
+    "id": "pct_late_stage",
+    "short_name": "Percent of cases at late stage",
+    "long_name": "Percent of Cases with Late Stage",
+    "category": "chronic",
+    "short_description": "Percent of cases at late stage",
+    "long_description": "Filled only for breakdown == 'stage'. Late Stage is defined as cases determined to be regional or distant. Due to changes in stage coding, Combined Summary Stage with Expanded Regional Codes (2004+) is used for data from Surveillance, Epidemiology, and End Results (SEER) databases and Merged Summary Stage is used for data from National Program of Cancer Registries [ https://www.cdc.gov/cancer/npcr/index.htm ] databases. Due to the increased complexity with staging, other staging variables maybe used if necessary.",
+    "measure_type": "Percent",
+    "unit": "Percent",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "stage": {
+    "id": "stage",
+    "short_name": "Stage",
+    "long_name": "Cancer stage at diagnosis",
+    "category": "chronic",
+    "short_description": "Stage",
+    "long_description": "Overall: All Stages refers to any stage. Due to changes in stage coding, Combined Summary Stage with Expanded Regional Codes (2004+) is used for data from Surveillance, Epidemiology, and End Results (SEER) databases and Merged Summary Stage is used for data from National Program of Cancer Registries [ https://www.cdc.gov/cancer/npcr/index.htm ] databases. Due to the increased complexity with staging, other staging variables maybe used if necessary. Late: Late Stage is defined as cases determined to be regional or distant. Due to changes in stage coding, Combined Summary Stage with Expanded Regional Codes (2004+) is used for data from Surveillance, Epidemiology, and End Results (SEER) databases and Merged Summary Stage is used for data from National Program of Cancer Registries [ https://www.cdc.gov/cancer/npcr/index.htm ] databases. Due to the increased complexity with staging, other staging variables maybe used if necessary.",
+    "measure_type": "Category",
+    "unit": "Overall | Late",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "breakdown": {
+    "id": "breakdown",
+    "short_name": "Breakdown",
+    "long_name": "Which dimension the row varies",
+    "category": "chronic",
+    "short_description": "Breakdown",
+    "long_description": "overall = all races, all ages, all stages; race = one race/ethnicity group (all ages, all stages); age = one age group (all races, all stages); stage = late stage (all races, all ages). Every breakdown is crossed with cancer site and sex. Filter on breakdown so overall rows are not counted twice.",
+    "measure_type": "Category",
+    "unit": "overall | race | age | stage",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "cancer_code": {
+    "id": "cancer_code",
+    "short_name": "Cancer site code",
+    "long_name": "Cancer site code used by State Cancer Profiles",
+    "category": "chronic",
+    "short_description": "Cancer site code",
+    "long_description": "The value of the site's Cancer selection for this row.",
+    "measure_type": "Identifier",
+    "unit": "Code",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "cancer_site": {
+    "id": "cancer_site",
+    "short_name": "Cancer site",
+    "long_name": "Cancer site name used by State Cancer Profiles",
+    "category": "chronic",
+    "short_description": "Cancer site",
+    "long_description": "The label of the site's Cancer selection for this row. Rates are for invasive cancer only (except for bladder cancer which is invasive and in situ) or unless otherwise specified.",
+    "measure_type": "Category",
+    "unit": "Name",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "geography_name": {
+    "id": "geography_name",
+    "short_name": "Geography name",
+    "long_name": "Name of the geography",
+    "category": "chronic",
+    "short_description": "Geography name",
+    "long_description": "As published by the site (registry footnote numbers removed). Rows with geography_crosswalked == 1 use the name from PopHIVE all_fips (https://raw.githubusercontent.com/PopHIVE/Ingest/main/resources/all_fips.csv.gz).",
+    "measure_type": "Category",
+    "unit": "Name",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet, screening_risk_factors_state.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "rural_urban": {
+    "id": "rural_urban",
+    "short_name": "Rural/urban",
+    "long_name": "Rural-urban county classification",
+    "category": "chronic",
+    "short_description": "Rural/urban",
+    "long_description": "Rural–urban county classifications are based on the 2023 USDA Rural–Urban Continuum Codes [ https://www.ers.usda.gov/data-products/rural-urban-continuum-codes/ ] (except for Connecticut Counties which use 2013 codes). State-level cancer rates for rural areas are calculated using cancer cases registered exclusively in rural counties, while state-level cancer rates for urban areas are calculated using cases registered exclusively in urban counties.",
+    "measure_type": "Category",
+    "unit": "Rural | Urban",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "registry_source": {
+    "id": "registry_source",
+    "short_name": "Registry source footnote",
+    "long_name": "Footnote number identifying the registry data source for the row",
+    "category": "chronic",
+    "short_description": "Registry source footnote",
+    "long_description": "(1) Source: National Program of Cancer Registries [ https://www.cdc.gov/cancer/npcr/index.htm ] and Surveillance, Epidemiology, and End Results [ http://seer.cancer.gov ] SEER*Stat Database - United States Department of Health and Human Services, Centers for Disease Control and Prevention and National Cancer Institute. Based on the 2025 submission. (2) Source: National Program of Cancer Registries SEER*Stat Database - United States Department of Health and Human Services, Centers for Disease Control and Prevention (based on the 2025 submission).  [ https://www.cdc.gov/cancer/npcr/index.htm ] (7) Source: SEER [ http://seer.cancer.gov ] November 2025 submission.",
+    "measure_type": "Category",
+    "unit": "Footnote number",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "geography_crosswalked": {
+    "id": "geography_crosswalked",
+    "short_name": "Geography converted with crosswalk",
+    "long_name": "1 if the row was converted from legacy county codes",
+    "category": "chronic",
+    "short_description": "Geography converted with crosswalk",
+    "long_description": "State Cancer Profiles still publishes the 8 legacy Connecticut counties and the Valdez-Cordova Census Area. These are converted to current county equivalents with the PopHIVE/us-rates geography crosswalk (https://raw.githubusercontent.com/PopHIVE/us-rates/main/geography-crosswalk.json): counts are allocated by the crosswalk's percent_of_legacy (town-based for Connecticut, population-based for Alaska) and the rate is recombined as allocated count / allocated population, where population is implied by count / rate. This is an approximation of the age-adjusted rate. Confidence intervals, trends, late-stage percent and rural/urban are left empty for these rows. A result is suppressed if any contributing legacy county is. The site also lists Bedford City and County, Virginia (51917) as an empty row in every export while publishing Bedford County, Virginia (51019) directly; 51917 is dropped.",
+    "measure_type": "Flag",
+    "unit": "0/1",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "suppressed_flag": {
+    "id": "suppressed_flag",
+    "short_name": "Suppressed",
+    "long_name": "1 if the value was suppressed by the source",
+    "category": "chronic",
+    "short_description": "Suppressed",
+    "long_description": "1 when State Cancer Profiles did not publish the value (shown on the site as '*', '3 or fewer', 'data not available', or a footnote saying data are not available for that geography and group). The value is left missing, not imputed.",
+    "measure_type": "Flag",
+    "unit": "0/1",
+    "time_resolution": "Year",
+    "file": "incidence_county.parquet, screening_risk_factors_state.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "percent": {
+    "id": "percent",
+    "short_name": "Screening or risk factor prevalence",
+    "long_name": "Percent of the population with the screening or risk factor",
+    "category": "chronic",
+    "short_description": "Screening or risk factor prevalence",
+    "long_description": "State-level direct estimates. Each `variable_code` is described under `levels`, with the survey, data year and the site's own footnotes. `time` is the last year of the survey period. For BRFSS variables the United States value is a median of the states, not a percent.",
+    "measure_type": "Percent",
+    "unit": "Percent",
+    "time_resolution": "Year",
+    "file": "screening_risk_factors_state.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ],
+    "levels": {
+      "v505": {
+        "variable": "Binge drinking (4+ drinks on one occasion for women, 5+ drinks on one occasion for men)",
+        "site_label": "Binge drinking (4+ drinks on one occasion for women, 5+ drinks on one occasion for men), ages 21+",
+        "topic": "Alcohol",
+        "population": "Ages 21+",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Binge drinking (4+ drinks on one occasion for women, 5+ drinks on one occasion for men), see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#binge.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v520": {
+        "variable": "Home Blood Stool Test in the Past Year",
+        "site_label": "Home Blood Stool Test in the Past Year, Ages 45-75",
+        "topic": "Colorectal Screening",
+        "population": "Ages 45-75",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Home Blood Stool Test in the Past Year, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#hbst.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v521": {
+        "variable": "Received at Least One Recommended CRC Test",
+        "site_label": "Received at Least One Recommended CRC Test, Ages 45-75",
+        "topic": "Colorectal Screening",
+        "population": "Ages 45-75",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Received at Least One Recommended CRC Test, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#crc_test.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v01": {
+        "variable": "Healthy Weight (BMI 18.5 to <25)",
+        "site_label": "BMI is Healthy, Ages 20+",
+        "topic": "Diet & Exercise",
+        "population": "Ages 20+",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Healthy Weight (BMI 18.5 to <25), see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#healthy_weight.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v02": {
+        "variable": "Obese (BMI >= 30)",
+        "site_label": "BMI is Obese, Ages 20+",
+        "topic": "Diet & Exercise",
+        "population": "Ages 20+",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Obese (BMI >= 30), see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#obese_brfss.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v82": {
+        "variable": "Obese (>= 95th percentile for BMI based on sex and age)",
+        "site_label": "BMI is Obese, High School Survey",
+        "topic": "Diet & Exercise",
+        "population": "High School Students",
+        "data_source": "Directly Estimated 2023 YRBSS Data",
+        "time": "2023-12-31",
+        "notes": [
+          "(2) Source: YRBSS [ https://www.cdc.gov/healthyyouth/data/yrbs/index.htm ] Survey Data is the source for this data.  YRBSS includes a national school-based survey conducted by Centers for Disease Control and Prevention and state, territorial, tribal, and local surveys conducted by state, territorial, and local education and health agencies and tribal governments.  Each survey sample (state or national) is only comparable to other groupings within the same survey. Data for several states are not available.",
+          "Data for United States does not include Puerto Rico.",
+          "Data for New York does not include New York City.",
+          "For more information about Obese (>= 95th percentile for BMI based on sex and age), see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#obese_yrbss.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v83": {
+        "variable": "Overweight (>= 85th percentile but <95th percentile for BMI based on sex and age)",
+        "site_label": "BMI is Overweight, High School Survey",
+        "topic": "Diet & Exercise",
+        "population": "High School Students",
+        "data_source": "Directly Estimated 2023 YRBSS Data",
+        "time": "2023-12-31",
+        "notes": [
+          "(2) Source: YRBSS [ https://www.cdc.gov/healthyyouth/data/yrbs/index.htm ] Survey Data is the source for this data.  YRBSS includes a national school-based survey conducted by Centers for Disease Control and Prevention and state, territorial, tribal, and local surveys conducted by state, territorial, and local education and health agencies and tribal governments.  Each survey sample (state or national) is only comparable to other groupings within the same survey. Data for several states are not available.",
+          "Data for United States does not include Puerto Rico.",
+          "Data for New York does not include New York City.",
+          "For more information about Overweight (>= 85th percentile but <95th percentile for BMI based on sex and age), see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#overweight.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v50": {
+        "variable": "Consumed 1 or More Fruits per Day",
+        "site_label": "Consumed 1 or More Fruits per Day",
+        "topic": "Diet & Exercise",
+        "population": "Ages 18+",
+        "data_source": "Directly Estimated 2021 BRFSS Data",
+        "time": "2021-12-31",
+        "notes": [
+          "(2) 2021 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Consumed 1 or More Fruits per Day, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#fruit.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v51": {
+        "variable": "Consumed 1 or More Vegetables per Day",
+        "site_label": "Consumed 1 or More Vegetables per Day",
+        "topic": "Diet & Exercise",
+        "population": "Ages 18+",
+        "data_source": "Directly Estimated 2021 BRFSS Data",
+        "time": "2021-12-31",
+        "notes": [
+          "(2) 2021 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Consumed 1 or More Vegetables per Day, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#vegetables.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v18": {
+        "variable": "No Leisure Time Physical Activity",
+        "site_label": "No Leisure Time Physical Activity",
+        "topic": "Diet & Exercise",
+        "population": "Ages 18+",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about No Leisure Time Physical Activity, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#no_leisure_physical.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v19": {
+        "variable": "Current Smoking",
+        "site_label": "Smokers (Current); Ages 18+",
+        "topic": "Smoking",
+        "population": "Ages 18+",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Current Smoking, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#current_smoking.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v28": {
+        "variable": "Ever Smoked 100 Cigarettes",
+        "site_label": "Smokers (Ever); Ages 18+",
+        "topic": "Smoking",
+        "population": "Ages 18+",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Ever Smoked 100 Cigarettes, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#ever_smoked.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v30": {
+        "variable": "Percent of Daily Smokers Who Stopped Smoking for 1 Day or Longer in the Past 12 Months",
+        "site_label": "Smokers (Stopped for 1 Day or Longer)",
+        "topic": "Smoking",
+        "population": "Ages 18+",
+        "data_source": "2022-2023 Tobacco Use Supplement Data",
+        "time": "2023-12-31",
+        "notes": [
+          "(2) Source: 2022-2023 Tobacco Use Supplement to the Current Population Survey (TUS-CPS [ https://cancercontrol.cancer.gov/brp/tcrb/tus-cps/ ] ).",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v337": {
+        "variable": "Percent of Adults Who Currently Use E-Cigarettes Some Days or Every Day",
+        "site_label": "E-Cigarette Use; Ages 18+",
+        "topic": "Smoking",
+        "population": "Ages 18+",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Percent of Adults Who Currently Use E-Cigarettes Some Days or Every Day, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#e_cigarettes.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v31": {
+        "variable": "Percent of Workers in Non-Smoking Environments (All People)",
+        "site_label": "Smoking Not Allowed at Work (All People)",
+        "topic": "Smoking",
+        "population": "Ages 18+",
+        "data_source": "2022-2023 Tobacco Use Supplement Data",
+        "time": "2023-12-31",
+        "notes": [
+          "(2) Source: 2022-2023 Tobacco Use Supplement to the Current Population Survey (TUS-CPS [ https://cancercontrol.cancer.gov/brp/tcrb/tus-cps/ ] ).",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v32": {
+        "variable": "Percent of Workers in Non-Smoking Environments (Current Smokers)",
+        "site_label": "Smoking Not Allowed at Work (Current Smokers)",
+        "topic": "Smoking",
+        "population": "Ages 18+",
+        "data_source": "2022-2023 Tobacco Use Supplement Data",
+        "time": "2023-12-31",
+        "notes": [
+          "(2) Source: 2022-2023 Tobacco Use Supplement to the Current Population Survey (TUS-CPS [ https://cancercontrol.cancer.gov/brp/tcrb/tus-cps/ ] ).",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v33": {
+        "variable": "Percent of Workers in Non-Smoking Environments (Former/Never Smokers)",
+        "site_label": "Smoking Not Allowed at Work (Former/Never Smokers)",
+        "topic": "Smoking",
+        "population": "Ages 18+",
+        "data_source": "2022-2023 Tobacco Use Supplement Data",
+        "time": "2023-12-31",
+        "notes": [
+          "(2) Source: 2022-2023 Tobacco Use Supplement to the Current Population Survey (TUS-CPS [ https://cancercontrol.cancer.gov/brp/tcrb/tus-cps/ ] ).",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v34": {
+        "variable": "Percent of People Who Answered No One is Allowed to Smoke Anywhere Inside Their Home (All People)",
+        "site_label": "Smoking Not Allowed in Home (All People)",
+        "topic": "Smoking",
+        "population": "Ages 18+",
+        "data_source": "2022-2023 Tobacco Use Supplement Data",
+        "time": "2023-12-31",
+        "notes": [
+          "(2) Source: 2022-2023 Tobacco Use Supplement to the Current Population Survey (TUS-CPS [ https://cancercontrol.cancer.gov/brp/tcrb/tus-cps/ ] ).",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v35": {
+        "variable": "Percent of People Who Answered No One is Allowed to Smoke Anywhere Inside Their Home (Current Smokers)",
+        "site_label": "Smoking Not Allowed in Home (Current Smokers)",
+        "topic": "Smoking",
+        "population": "Ages 18+",
+        "data_source": "2022-2023 Tobacco Use Supplement Data",
+        "time": "2023-12-31",
+        "notes": [
+          "(2) Source: 2022-2023 Tobacco Use Supplement to the Current Population Survey (TUS-CPS [ https://cancercontrol.cancer.gov/brp/tcrb/tus-cps/ ] ).",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v36": {
+        "variable": "Percent of People Who Answered No One is Allowed to Smoke Inside Their Home (Former/Never Smokers)",
+        "site_label": "Smoking Not Allowed in Home (Former/Never Smokers)",
+        "topic": "Smoking",
+        "population": "Ages 18+",
+        "data_source": "2022-2023 Tobacco Use Supplement Data",
+        "time": "2023-12-31",
+        "notes": [
+          "(2) Source: 2022-2023 Tobacco Use Supplement to the Current Population Survey (TUS-CPS [ https://cancercontrol.cancer.gov/brp/tcrb/tus-cps/ ] ).",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v44": {
+        "variable": "Percent of State Population with Any 100% Smokefree Laws",
+        "site_label": "Smoking Laws (Any)",
+        "topic": "Smoking",
+        "population": "All Ages",
+        "data_source": "2025 American Nonsmokers' Rights Foundation",
+        "time": "2025-12-31",
+        "notes": [
+          "(2) Source: American Nonsmokers' Rights Foundation (January 1, 2025: no-smoke.org ). This table lists the percent of each state's population covered by 100% smokefree air laws enacted by the state and/or local municipalities. Only ordinances and laws currently in effect are listed in the table.",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v42": {
+        "variable": "Percent of State Population with 100% Smokefree Bar Laws",
+        "site_label": "Smoking Laws (Bars)",
+        "topic": "Smoking",
+        "population": "All Ages",
+        "data_source": "2025 American Nonsmokers' Rights Foundation",
+        "time": "2025-12-31",
+        "notes": [
+          "(2) Source: American Nonsmokers' Rights Foundation (January 1, 2025: no-smoke.org ). This table lists the percent of each state's population covered by 100% smokefree air laws enacted by the state and/or local municipalities. Only ordinances and laws currently in effect are listed in the table.",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v41": {
+        "variable": "Percent of State Population with 100% Smokefree Restaurant Laws",
+        "site_label": "Smoking Laws (Restaurants)",
+        "topic": "Smoking",
+        "population": "All Ages",
+        "data_source": "2025 American Nonsmokers' Rights Foundation",
+        "time": "2025-12-31",
+        "notes": [
+          "(2) Source: American Nonsmokers' Rights Foundation (January 1, 2025: no-smoke.org ). This table lists the percent of each state's population covered by 100% smokefree air laws enacted by the state and/or local municipalities. Only ordinances and laws currently in effect are listed in the table.",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v40": {
+        "variable": "Percent of State Population with 100% Smokefree Workplace Laws",
+        "site_label": "Smoking Laws (Workplace)",
+        "topic": "Smoking",
+        "population": "All Ages",
+        "data_source": "2025 American Nonsmokers' Rights Foundation",
+        "time": "2025-12-31",
+        "notes": [
+          "(2) Source: American Nonsmokers' Rights Foundation (January 1, 2025: no-smoke.org ). This table lists the percent of each state's population covered by 100% smokefree air laws enacted by the state and/or local municipalities. Only ordinances and laws currently in effect are listed in the table.",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v43": {
+        "variable": "Percent of State Population with 100% Smokefree Workplace, Restaurant, & Bar Laws",
+        "site_label": "Smoking Laws (Workplace; Restaurant; & Bar)",
+        "topic": "Smoking",
+        "population": "All Ages",
+        "data_source": "2025 American Nonsmokers' Rights Foundation",
+        "time": "2025-12-31",
+        "notes": [
+          "(2) Source: American Nonsmokers' Rights Foundation (January 1, 2025: no-smoke.org ). This table lists the percent of each state's population covered by 100% smokefree air laws enacted by the state and/or local municipalities. Only ordinances and laws currently in effect are listed in the table.",
+          "Data for United States does not include Puerto Rico.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v281": {
+        "variable": "Percent with Up-to-Date HPV Vaccination Coverage",
+        "site_label": "Percent with Up-to-Date HPV Vaccination Coverage, Ages 13-15",
+        "topic": "Vaccines",
+        "population": "Ages 13-15",
+        "data_source": "2024 National Immunization Survey",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) Source: The National Immunization Survey - Teen [ https://www.cdc.gov/vaccines/imz-managers/nis/datasets.html ] , Hyattsville, MD: Centers for Disease Control and Prevention.",
+          "Percent with Up-to-Date HPV Vaccination Coverage indicates teens that either have received 3 or more HPV doses or have received 2 or more HPV doses with the 1st dose before age 15 years and at least 5 months minus 4 days between the 1st and 2nd doses.",
+          "* Results were suppressed if the ratio of the standard error to the estimate was > 0.3 or the sample size was < 30.",
+          "Data for United States does not include Puerto Rico."
+        ]
+      },
+      "v282": {
+        "variable": "Percent with Up-to-Date HPV Vaccination Coverage",
+        "site_label": "Percent with Up-to-Date HPV Vaccination Coverage, Ages 13-17",
+        "topic": "Vaccines",
+        "population": "Ages 13-17",
+        "data_source": "2024 National Immunization Survey",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) Source: The National Immunization Survey - Teen [ https://www.cdc.gov/vaccines/imz-managers/nis/datasets.html ] , Hyattsville, MD: Centers for Disease Control and Prevention.",
+          "Percent with Up-to-Date HPV Vaccination Coverage indicates teens that either have received 3 or more HPV doses or have received 2 or more HPV doses with the 1st dose before age 15 years and at least 5 months minus 4 days between the 1st and 2nd doses.",
+          "* Results were suppressed if the ratio of the standard error to the estimate was > 0.3 or the sample size was < 30.",
+          "Data for United States does not include Puerto Rico."
+        ]
+      },
+      "v05": {
+        "variable": "Had a Mammogram in Past 2 Years",
+        "site_label": "Mammogram in Past 2 Years, Ages 50-74",
+        "topic": "Women's Health",
+        "population": "Ages 50-74",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Had a Mammogram in Past 2 Years, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#mamm_50_74.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v06": {
+        "variable": "Had a Mammogram in Past 2 Years",
+        "site_label": "Mammogram in Past 2 Years, Ages 40+",
+        "topic": "Women's Health",
+        "population": "Ages 40+",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Had a Mammogram in Past 2 Years, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#mamm_40.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      },
+      "v17": {
+        "variable": "Pap Test in Past 3 Years, No Hysterectomy",
+        "site_label": "Pap Smear in Past 3 Years, No Hysterectomy, Ages 21-65",
+        "topic": "Women's Health",
+        "population": "Ages 21-65",
+        "data_source": "Directly Estimated 2024 BRFSS Data",
+        "time": "2024-12-31",
+        "notes": [
+          "(2) 2024 BRFSS Survey Data is the source for this data collected by the Behavioral Risk Factor Surveillance System (BRFSS) sponsored by the Centers for Disease Control and Prevention [ https://www.cdc.gov ]. Data for the US is a median and not a percent.",
+          "BRFSS Prevalence estimates presented here may vary from other published estimates due to differences in the methodology used to generate estimates.",
+          "Data for United States does not include Puerto Rico.",
+          "For more information about Pap Test in Past 3 Years, No Hysterectomy, see the dictionary at http://statecancerprofiles.cancer.gov/dictionary.php#pap_test.",
+          "Data not available [http://statecancerprofiles.cancer.gov/datanotavailable.html] for this combination of geography, cancer site, age, and race/ethnicity."
+        ]
+      }
+    }
+  },
+  "percent_lci": {
+    "id": "percent_lci",
+    "short_name": "Percent, lower 95% confidence limit",
+    "long_name": "Lower 95% Confidence Interval of the percent",
+    "category": "chronic",
+    "short_description": "Percent, lower 95% confidence limit",
+    "long_description": "As published. Empty where the site gives no interval, including the United States value for BRFSS variables (a median of the states) and the smoke-free law variables.",
+    "measure_type": "Percent",
+    "unit": "Percent",
+    "time_resolution": "Year",
+    "file": "screening_risk_factors_state.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "percent_uci": {
+    "id": "percent_uci",
+    "short_name": "Percent, upper 95% confidence limit",
+    "long_name": "Upper 95% Confidence Interval of the percent",
+    "category": "chronic",
+    "short_description": "Percent, upper 95% confidence limit",
+    "long_description": "As published. Empty where the site gives no interval, including the United States value for BRFSS variables (a median of the states) and the smoke-free law variables.",
+    "measure_type": "Percent",
+    "unit": "Percent",
+    "time_resolution": "Year",
+    "file": "screening_risk_factors_state.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "n_respondents": {
+    "id": "n_respondents",
+    "short_name": "Respondents with factor",
+    "long_name": "Number of Respondents with Screening or Risk Factor",
+    "category": "chronic",
+    "short_description": "Respondents with factor",
+    "long_description": "As published, for the survey variables that report it. Empty for variables whose export has no respondent column.",
+    "measure_type": "Count",
+    "unit": "Count",
+    "time_resolution": "Year",
+    "file": "screening_risk_factors_state.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "variable_code": {
+    "id": "variable_code",
+    "short_name": "Variable code",
+    "long_name": "Screening or risk factor code used by State Cancer Profiles",
+    "category": "chronic",
+    "short_description": "Variable code",
+    "long_description": "The value of the site's Screening and Risk Factors selection. Each code is described under percent.levels.",
+    "measure_type": "Identifier",
+    "unit": "Code",
+    "time_resolution": "Year",
+    "file": "screening_risk_factors_state.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "variable": {
+    "id": "variable",
+    "short_name": "Variable",
+    "long_name": "Screening or risk factor name",
+    "category": "chronic",
+    "short_description": "Variable",
+    "long_description": "The variable title of the site's export.",
+    "measure_type": "Category",
+    "unit": "Name",
+    "time_resolution": "Year",
+    "file": "screening_risk_factors_state.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "topic": {
+    "id": "topic",
+    "short_name": "Topic",
+    "long_name": "Screening and risk factor topic",
+    "category": "chronic",
+    "short_description": "Topic",
+    "long_description": "The label of the site's Topic selection.",
+    "measure_type": "Category",
+    "unit": "Name",
+    "time_resolution": "Year",
+    "file": "screening_risk_factors_state.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "population": {
+    "id": "population",
+    "short_name": "Population",
+    "long_name": "Age group or population the estimate covers",
+    "category": "chronic",
+    "short_description": "Population",
+    "long_description": "From the subtitle of the site's export, e.g. 'Ages 18+' or 'High School Students'.",
+    "measure_type": "Category",
+    "unit": "Name",
+    "time_resolution": "Year",
+    "file": "screening_risk_factors_state.parquet",
+    "sources": [
+      {
+        "id": "state_cancer_profiles"
+      }
+    ]
+  },
+  "_sources": {
+    "state_cancer_profiles": {
+      "name": "State Cancer Profiles",
+      "url": "https://statecancerprofiles.cancer.gov/",
+      "organization": "National Cancer Institute and Centers for Disease Control and Prevention",
+      "organization_url": "https://www.cancer.gov/",
+      "description": "State Cancer Profiles is an interactive map engine produced in collaboration between the National Cancer Institute and Centers for Disease Control and Prevention. It was developed with the goal to provide a geographic profile of cancer burden in the United States and reveal geographic patterns of cancer incidence, mortality, risk factors for cancer, and cancer screening, across different population subgroups. The Profiles Web site brings together data that are collected from public health surveillance systems by using either their published reports or public use files. The data may appear dated but it is the most recent that has completed the national data synthesis and quality assurance processes. Many states provide Web sites with just their state's data. This data may be more recent or in more detail than can be provided nationally.",
+      "restrictions": "Public domain. CDC data is generally not subject to copyright restrictions.",
+      "date_accessed": 2026
+    }
+  },
+  "_catalog": {
+    "summary": "County-level cancer incidence rates by cancer site, sex, race/ethnicity, age group and late stage, and state-level cancer screening and risk factor prevalence, from State Cancer Profiles.",
+    "search_terms": [
+      "cancer",
+      "incidence",
+      "screening",
+      "risk factors",
+      "smoking",
+      "obesity",
+      "mammography",
+      "colorectal screening",
+      "HPV vaccination"
+    ],
+    "bucket": [],
+    "files": {
+      "incidence_county.parquet": "Cancer site x sex, with race/ethnicity, age group and late stage each varied separately (breakdown)",
+      "screening_risk_factors_state.parquet": "Screening or risk factor variable, by race/ethnicity where published"
+    }
+  }
+}
